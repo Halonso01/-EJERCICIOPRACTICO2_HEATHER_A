@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de usuario - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Formulario de usuario</h1>
+
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/usuarios/guardar}"
+          th:object="${usuario}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label>
+        <br>
+        <input type="text" th:field="*{nombre}" required>
+        <br><br>
+
+        <label>Correo electrónico:</label>
+        <br>
+        <input type="email" th:field="*{email}" required>
+        <br><br>
+
+        <label>Contraseña:</label>
+        <br>
+        <input type="password"
+               th:field="*{password}"
+               th:required="${usuario.id == null}">
+        <br>
+        <small th:if="${usuario.id != null}">
+            Deja este campo vacío si deseas conservar la contraseña actual.
+        </small>
+        <br><br>
+
+        <label>Rol:</label>
+        <br>
+        <select th:field="*{rol.id}" required>
+            <option value="">Seleccione un rol</option>
+            <option th:each="rol : ${roles}"
+                    th:value="${rol.id}"
+                    th:text="${rol.nombre}">
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Estado:</label>
+        <br>
+        <input type="checkbox" th:field="*{activo}">
+        <span>Usuario activo</span>
+
+        <br><br>
+
+        <button type="submit">Guardar usuario</button>
+
+        <a th:href="@{/usuarios/listado}">Cancelar</a>
+
+    </form>
+
+</body>
+</html>
+

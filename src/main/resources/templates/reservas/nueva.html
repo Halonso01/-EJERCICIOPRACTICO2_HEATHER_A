@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva reserva - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Reservar entradas</h1>
+
+    <p>Selecciona la función y la cantidad de entradas que deseas reservar.</p>
+
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <form th:action="@{/reservas/crear}" method="post">
+
+        <label for="funcionId">Selecciona una función:</label>
+
+        <select name="funcionId" id="funcionId" required>
+
+            <option value="">Seleccionar función</option>
+
+            <option th:each="funcion : ${funciones}"
+                    th:if="${funcion.activa}"
+                    th:value="${funcion.id}"
+                    th:text="${funcion.pelicula.titulo + ' - ' + funcion.sala + ' - ' + funcion.fechaHora}">
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label for="cantidad">Cantidad de entradas:</label>
+
+        <input type="number"
+               name="cantidad"
+               id="cantidad"
+               min="1"
+               max="40"
+               required>
+
+        <br><br>
+
+        <button type="submit">Confirmar reserva</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/reservas/mis-reservas}">Volver a mis reservas</a>
+
+    <br><br>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

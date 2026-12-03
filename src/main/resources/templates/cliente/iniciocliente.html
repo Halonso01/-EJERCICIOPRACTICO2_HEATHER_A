@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Cliente - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Bienvenido a Cine Luciérnaga</h1>
+
+    <h2>Panel del Cliente</h2>
+
+    <p>Desde aquí puedes consultar nuestras películas,
+       funciones y administrar tus reservas.</p>
+
+    <h3>Opciones disponibles</h3>
+
+    <ul>
+        <li>
+            <a th:href="@{/peliculas/cartelera}">
+                Consultar cartelera
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/funciones/listado}">
+                Consultar funciones
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/reservas/nueva}">
+                Reservar entradas
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/reservas/mis-reservas}">
+                Consultar mis reservas
+            </a>
+        </li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+</body>
+</html>

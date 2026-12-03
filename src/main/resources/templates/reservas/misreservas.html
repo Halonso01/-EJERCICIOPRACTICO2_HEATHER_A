@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis reservas - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Mis reservas</h1>
+
+    <p>Aquí puedes consultar y cancelar tus entradas reservadas.</p>
+
+    <p th:if="${mensaje}" th:text="${mensaje}" style="color: green;"></p>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <a th:href="@{/reservas/nueva}">Realizar nueva reserva</a>
+
+    <br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Película</th>
+                <th>Sala</th>
+                <th>Fecha de función</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Fecha de reserva</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="reserva : ${reservas}">
+                <td th:text="${reserva.id}"></td>
+                <td th:text="${reserva.funcion.pelicula.titulo}"></td>
+                <td th:text="${reserva.funcion.sala}"></td>
+                <td th:text="${reserva.funcion.fechaHora}"></td>
+                <td th:text="${reserva.cantidad}"></td>
+                <td th:text="${reserva.estado}"></td>
+                <td th:text="${reserva.fechaCreacion}"></td>
+
+                <td>
+                    <form th:if="${reserva.estado == 'CONFIRMADA'}"
+                          th:action="@{/reservas/cancelar}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               th:value="${reserva.id}">
+
+                        <button type="submit">
+                            Cancelar reserva
+                        </button>
+                    </form>
+
+                    <span th:if="${reserva.estado == 'CANCELADA'}">
+                        Sin acciones disponibles
+                    </span>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(reservas)}">
+                <td colspan="8">Todavía no tienes reservas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/cliente/inicio}">Volver al panel de cliente</a>
+
+    <br><br>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

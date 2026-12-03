@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrar usuarios - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Administración de usuarios</h1>
+
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <a th:href="@{/admin/inicio}">Volver al panel</a>
+    <br><br>
+
+    <a th:href="@{/usuarios/nuevo}">Registrar nuevo usuario</a>
+
+    <br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo electrónico</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.id}"></td>
+                <td th:text="${usuario.nombre}"></td>
+                <td th:text="${usuario.email}"></td>
+                <td th:text="${usuario.rol.nombre}"></td>
+
+                <td>
+                    <span th:if="${usuario.activo}">Activo</span>
+                    <span th:unless="${usuario.activo}">Inactivo</span>
+                </td>
+
+                <td>
+                    <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}">
+                        Editar
+                    </a>
+
+                    <form th:if="${usuario.activo}"
+                          th:action="@{/usuarios/desactivar/{id}(id=${usuario.id})}"
+                          method="post">
+
+                        <button type="submit">
+                            Desactivar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

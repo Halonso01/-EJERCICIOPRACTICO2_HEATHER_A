@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de administración - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Panel de administración</h1>
+
+    <h2>Bienvenido a Cine Luciérnaga</h2>
+
+    <p>Desde este panel puedes administrar el cine.</p>
+
+    <hr>
+
+    <h3>Administración del sistema</h3>
+
+    <ul>
+        <li>
+            <a th:href="@{/peliculas/listado}">
+                Administrar películas
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/funciones/listado}">
+                Administrar funciones
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/reservas/listado}">
+                Consultar reservas
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/usuarios/listado}">
+                Administrar usuarios
+            </a>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h3>Sesión</h3>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+</body>
+</html>

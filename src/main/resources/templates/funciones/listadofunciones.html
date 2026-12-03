@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración de funciones - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Administración de funciones</h1>
+
+    <p th:if="${mensaje}"
+       th:text="${mensaje}"
+       style="color: green;"></p>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       style="color: red;"></p>
+
+    <a th:href="@{/funciones/nueva}">
+        Registrar nueva función
+    </a>
+
+    <br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Película</th>
+                <th>Sala</th>
+                <th>Fecha y hora</th>
+                <th>Precio</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="funcion : ${funciones}">
+
+                <td th:text="${funcion.id}"></td>
+
+                <td th:text="${funcion.pelicula.titulo}"></td>
+
+                <td th:text="${funcion.sala}"></td>
+
+                <td th:text="${funcion.fechaHora}"></td>
+
+                <td th:text="${funcion.precio}"></td>
+
+                <td th:text="${funcion.capacidad}"></td>
+
+                <td>
+                    <span th:if="${funcion.activa}">Activa</span>
+                    <span th:unless="${funcion.activa}">Inactiva</span>
+                </td>
+
+                <td>
+                    <a th:href="@{/funciones/editar/{id}(id=${funcion.id})}">
+                        Editar
+                    </a>
+
+                    <form th:if="${funcion.activa}"
+                          th:action="@{/funciones/desactivar/{id}(id=${funcion.id})}"
+                          method="post"
+                          style="display: inline;">
+
+                        <button type="submit">
+                            Desactivar
+                        </button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(funciones)}">
+                <td colspan="8">No hay funciones registradas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/admin/inicio}">
+        Volver al panel administrativo
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/}">
+        Volver al inicio
+    </a>
+
+</body>
+</html>

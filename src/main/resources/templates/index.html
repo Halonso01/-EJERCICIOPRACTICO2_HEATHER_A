@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Bienvenido a Cine Luciérnaga</h1>
+
+    <h2>¡Vive la magia del cine!</h2>
+
+    <p>
+        Disfruta de nuestras películas, consulta los horarios
+        y reserva tus entradas.
+    </p>
+
+    <h3>Explora nuestro cine</h3>
+
+    <ul>
+        <li>
+            <a th:href="@{/peliculas/cartelera}">
+                Ver cartelera
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/funciones/listado}">
+                Consultar funciones
+            </a>
+        </li>
+    </ul>
+
+    <h3>Acceso de usuarios</h3>
+
+    <ul>
+        <li>
+            <a th:href="@{/login}">
+                Iniciar sesión
+            </a>
+        </li>
+    </ul>
+
+</body>
+</html>

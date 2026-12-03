@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrar función - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Administrar función</h1>
+
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <form th:action="@{/funciones/guardar}"
+          th:object="${funcion}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label for="pelicula">Película:</label>
+
+        <select id="pelicula"
+                th:field="*{pelicula.id}"
+                required>
+
+            <option value="">Seleccionar película</option>
+
+            <option th:each="pelicula : ${peliculas}"
+                    th:value="${pelicula.id}"
+                    th:text="${pelicula.titulo}">
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label for="sala">Sala:</label>
+
+        <input type="text"
+               id="sala"
+               th:field="*{sala}"
+               required>
+
+        <br><br>
+
+        <label for="fechaHora">Fecha y hora:</label>
+
+        <input type="datetime-local"
+               id="fechaHora"
+               th:field="*{fechaHora}"
+               required>
+
+        <br><br>
+
+        <label for="precio">Precio de entrada:</label>
+
+        <input type="number"
+               id="precio"
+               th:field="*{precio}"
+               min="0"
+               step="0.01"
+               required>
+
+        <br><br>
+
+        <label for="capacidad">Capacidad de la sala:</label>
+
+        <input type="number"
+               id="capacidad"
+               th:field="*{capacidad}"
+               min="1"
+               required>
+
+        <br><br>
+
+        <button type="submit">Guardar función</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/funciones/listado}">Volver al listado</a>
+
+</body>
+</html>

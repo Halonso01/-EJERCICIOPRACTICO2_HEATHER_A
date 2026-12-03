@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservas - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <h1>Reservas de Cine Luciérnaga</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Película</th>
+                <th>Sala</th>
+                <th>Fecha de función</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Fecha de creación</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="reserva : ${reservas}">
+                <td th:text="${reserva.id}"></td>
+                <td th:text="${reserva.usuario.email}"></td>
+                <td th:text="${reserva.funcion.pelicula.titulo}"></td>
+                <td th:text="${reserva.funcion.sala}"></td>
+                <td th:text="${reserva.funcion.fechaHora}"></td>
+                <td th:text="${reserva.cantidad}"></td>
+                <td th:text="${reserva.estado}"></td>
+                <td th:text="${reserva.fechaCreacion}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>
